@@ -1,0 +1,29 @@
+<h1>El nom del cotxe és {{ text }}</h1>
+
+<h2>Tots els cotxes</h2>
+<table>
+    <tr>
+        <th>id</th>
+        <th>nom</th>
+    </tr>
+    {% for car in cars %}
+        <tr>
+
+            <td>{{ car.id }}</td>
+            <td>{{ car.name }}</td>
+        </tr>
+    {% endfor %}
+</table>
+
+<h2>Cotxes per marca</h2>
+<ul>
+    {% for brand in brands %}
+        <li> {{ brand.name }}
+            <ul>
+                {% for car in brand.cars %}
+                    <li>{{ car.name }}</li>
+                {% endfor %}
+            </ul>
+        </li>
+    {% endfor %}
+</ul>
