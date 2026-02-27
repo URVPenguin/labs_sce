@@ -16,28 +16,25 @@ class CarRepository extends ServiceEntityRepository
         parent::__construct($registry, Car::class);
     }
 
-    //    /**
-    //     * @return Car[] Returns an array of Car objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function findCarsWithIdGreater(int $id): array
+    {
+        $qb = $this->createQueryBuilder('c');
+        $qb->where($qb->expr()->gt('c.id', ':value'));
+        $qb->setParameter('value', $id);
+        return $qb->getQuery()->getResult();
+    }
 
-    //    public function findOneBySomeField($value): ?Car
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    public function findCarsWithName(string $name): array {
+        $qb = $this->createQueryBuilder('c');
+        $qb->where($qb->expr()->like('c.name', ':name'));
+        $qb->setParameter('name', '%'.$name.'%');
+        return $qb->getQuery()->getResult();
+    }
+
+    public function save(Car $entity, bool $flush = false): void {
+        $this->getEntityManager()->persist($entity);
+        if ($flush) {
+            $this->getEntityManager()->flush();
+        }
+    }
 }
